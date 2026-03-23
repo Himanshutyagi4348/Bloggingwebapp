@@ -41,6 +41,26 @@ namespace Bloggingwebapp.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Posts related to technology.",
+                            Name = "Technology"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Posts related to lifestyle.",
+                            Name = "Lifestyle"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Posts related to Health.",
+                            Name = "Health"
+                        });
                 });
 
             modelBuilder.Entity("Bloggingwebapp.Models.Comment", b =>
@@ -110,6 +130,38 @@ namespace Bloggingwebapp.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Posts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Author = "john doe",
+                            CategoryId = 1,
+                            Content = "ASP.NET Core is a cross-platform, high-performance framework for building modern, cloud-based, Internet-connected applications.",
+                            Created = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Featureimagepath = "dummy.jpg",
+                            Title = "Introduction to ASP.NET Core"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Author = "john doe",
+                            CategoryId = 2,
+                            Content = "Maintaining a healthy lifestyle is essential for overall well-being. Here are 10 tips to help you achieve that.",
+                            Created = new DateTime(2024, 1, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Featureimagepath = "dummy.jpg",
+                            Title = "10 Tips for a Healthy Lifestyle"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Author = "john doe",
+                            CategoryId = 3,
+                            Content = "Regular exercise has numerous benefits for both physical and mental health. Here are some of the key advantages.",
+                            Created = new DateTime(2024, 1, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Featureimagepath = "dummy.jpg",
+                            Title = "The Benefits of Regular Exercise"
+                        });
                 });
 
             modelBuilder.Entity("Bloggingwebapp.Models.Comment", b =>
